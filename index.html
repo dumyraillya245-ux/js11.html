@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript</title>
+</head>
+<body>
+
+    <script>
+    
+// Задача 1. Генератор компліментів
+
+function compliments() {
+    let first = ["Ти", "Твоя усмішка", "Твій характер", "Твій розум"];
+    let second = ["чудовий!", "неймовірний!", "прекрасний!", "найкращий!"];
+
+    let number = prompt("Скільки компліментів хочеш отримати?");
+
+    if (number === null) {
+        alert("Введення скасовано");
+        return;
+    }
+
+    if (number.trim() === "" || isNaN(number) || Number(number) < 1) {
+        alert("Введіть правильне число!");
+        return;
+    }
+
+    number = Math.floor(Number(number));
+
+    for (let i = 0; i < number; i++) {
+        let a = Math.floor(Math.random() * first.length);
+        let b = Math.floor(Math.random() * second.length);
+
+        alert(first[a] + " " + second[b]);
+    }
+}
+
+
+// Задача 2. Пошук букви в масиві
+
+function findLetter() {
+    let alphabet = [
+        "а", "б", "в", "г", "ґ", "д", "е", "є", "ж",
+        "з", "и", "і", "ї", "й", "к", "л", "м", "н",
+        "о", "п", "р", "с", "т", "у", "ф", "х", "ц",
+        "ч", "ш", "щ", "ь", "ю", "я"
+    ];
+
+    let letter = prompt("Введіть букву для пошуку:");
+
+    if (letter === null) {
+        alert("Введення скасовано");
+        return;
+    }
+
+    letter = letter.toLowerCase().trim();
+
+    if (letter === "") {
+        alert("Ви нічого не ввели!");
+        return;
+    }
+
+    let index = alphabet.indexOf(letter);
+
+    if (index !== -1) {
+        alert("Номер букви: " + (index + 1));
+    } else {
+        alert("Така буква відсутня");
+    }
+}
+
+
+// Запуск задач
+compliments();
+findLetter();
+
+</script>
+</body>
+</html>
